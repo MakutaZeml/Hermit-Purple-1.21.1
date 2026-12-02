@@ -35,6 +35,11 @@ public class HermitGrappleEntityEffect extends StandEffectInstance {
     protected void tick() {
         if (getStandUser() instanceof LivingEntity user) {
             if (getTarget() instanceof LivingEntity target) {
+                Entity dragged = target;
+                if(target.getVehicle() != null){
+                    dragged = target.getVehicle();
+                }
+
                 target.resetFallDistance();
                 if (target instanceof Mob psycho) {
                     HermitPurpleAddon.getLogger().debug("?!?");
@@ -44,24 +49,29 @@ public class HermitGrappleEntityEffect extends StandEffectInstance {
                 double ratio = distance > 5 ? 1 : .75;
                 distance = Math.max(3.5, distance - ratio);
                 if (user.distanceTo(target) > distance + 1.5) {
-                    betterLeash(target, user.position().add(0, user.getBbHeight() * .75, 0), distance);
+                    betterLeash(dragged, user.position().add(0, user.getBbHeight() * .75, 0), distance);
                 }
                 if (user.distanceTo(target) > distance) {
-                    allMightyPotentialCode(target, user.position(), 0, 1);
+                    allMightyPotentialCode(dragged, user.position(), 0);
                 }
                 userPower.addExp(.03f);
                 userPower.consumeStamina(5);
 
             } else if (getTarget() instanceof Entity target) {
+                Entity dragged = target;
+                if(target.getVehicle() != null){
+                    dragged = target.getVehicle();
+                }
+
                 Vec3 lookVec = user.getLookAngle();
                 Vec3 startPos = user.getEyePosition();
                 double distance = 3.0;
                 Vec3 endPos = startPos.add(lookVec.scale(distance));
                 Vec3 vecTo = endPos.subtract(target.position().add(0, target.getBbHeight() / 2, 0));
                 if (vecTo.length() > 1) {
-                    dragTarget(target, vecTo.normalize());
+                    dragTarget(dragged, vecTo.normalize());
                 } else {
-                    dragTarget(target, vecTo);
+                    dragTarget(dragged, vecTo);
                 }
 
 

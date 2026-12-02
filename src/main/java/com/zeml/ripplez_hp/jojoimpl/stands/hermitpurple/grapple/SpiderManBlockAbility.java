@@ -29,12 +29,13 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         @Override
         public void performStuff() {
             if (this.endPos != null) {
-                performer.resetFallDistance();
+                Entity dragged = performer.getVehicle() != null? performer.getVehicle():performer;
+                dragged.resetFallDistance();
                 if (endPos.distanceTo(performer.position()) - 1.5 > distance) {
-                    leashStoleCode(performer, endPos, distance);
+                    leashStoleCode(dragged, endPos, distance);
                 }
                 if (endPos.distanceTo(performer.position()) > distance) {
-                    allMightyPotentialCode(performer, endPos, boost, 1);
+                    allMightyPotentialCode(dragged, endPos, boost);
                     boost = Math.max(0, boost - 0.2);
                     StandPower power = StandPower.get(performer);
                     if (power != null) {
@@ -52,7 +53,7 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         }
 
         //Thanks Grappling Hook mod
-        protected static void allMightyPotentialCode(Entity user, Vec3 pos, double boost, double nerf) {
+        protected static void allMightyPotentialCode(Entity user, Vec3 pos, double boost) {
             Vec3 vine = pos.subtract(user.position());
             Vec3 delta = user.getDeltaMovement();
             if (delta.dot(vine) < 0) {

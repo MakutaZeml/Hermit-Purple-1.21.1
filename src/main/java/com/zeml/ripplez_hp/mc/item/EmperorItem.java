@@ -38,7 +38,6 @@ public class EmperorItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingTicks) {
         EmperorGunData data = stack.get(HermitDataComponents.EMPEROR);
-        HermitPurpleAddon.LOGGER.debug("emperor use {}", data);
         if (data != null && data.getUuidOwner().isPresent()) {
             float multStamina = livingEntity.hasEffect(ModStatusEffects.RESOLVE) ? .75F : 1;
             if (livingEntity.isShiftKeyDown()) {

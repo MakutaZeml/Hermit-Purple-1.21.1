@@ -9,7 +9,8 @@
 
   ],
   "client": [
-    "client.RenderHermitLeash"
+    "client.RenderHermitLeash",
+    "client._1_VanillaRmbPriorityMixin"
   ],
   "server": [
   ]
