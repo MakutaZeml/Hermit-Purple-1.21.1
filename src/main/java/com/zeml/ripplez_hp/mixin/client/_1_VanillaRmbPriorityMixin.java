@@ -20,23 +20,22 @@ public class _1_VanillaRmbPriorityMixin {
 
 
     @Inject(method = "Lcom/github/standobyte/jojo/client/input/interactionclick/_1_VanillaRmbPriority;forceUseVanillaRMBIfApplicable(Lnet/minecraft/client/Minecraft;Lcom/github/standobyte/jojo/client/input/controlscheme/ClientKey;)Z",
-    at = @At("HEAD"), cancellable = true)
-    private static void onForcing(Minecraft mc, ClientKey pressedKey, CallbackInfoReturnable<Boolean> ci){
+            at = @At("HEAD"), cancellable = true)
+    private static void onForcing(Minecraft mc, ClientKey pressedKey, CallbackInfoReturnable<Boolean> ci) {
         LivingEntity useAsEntity = null;
         if (ClientUtil.getCameraEntity() == mc.player) {
             useAsEntity = mc.player;
-        }
-        else {
+        } else {
             ClientEntityController controller = ClientEntityController.getInstance();
             if (controller != null && controller.entityAsLiving != null) {
                 useAsEntity = controller.entityAsLiving;
             }
         }
-        if(useAsEntity != null){
+        if (useAsEntity != null) {
             StandPower power = StandPower.get(useAsEntity);
-            if(power != null && power.getPowerType() instanceof EmperorType){
-                if((useAsEntity.getMainHandItem().get(HermitDataComponents.EMPEROR) != null && useAsEntity.getUsedItemHand() == InteractionHand.MAIN_HAND) ||
-                        (useAsEntity.getUsedItemHand() == InteractionHand.OFF_HAND && useAsEntity.getOffhandItem().get(HermitDataComponents.EMPEROR) != null )){
+            if (power != null && power.getPowerType() instanceof EmperorType) {
+                if ((useAsEntity.getMainHandItem().get(HermitDataComponents.EMPEROR) != null && useAsEntity.getUsedItemHand() == InteractionHand.MAIN_HAND) ||
+                        (useAsEntity.getUsedItemHand() == InteractionHand.OFF_HAND && useAsEntity.getOffhandItem().get(HermitDataComponents.EMPEROR) != null)) {
                     ci.setReturnValue(false);
                     return;
                 }

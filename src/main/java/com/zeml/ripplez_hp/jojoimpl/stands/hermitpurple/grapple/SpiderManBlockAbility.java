@@ -29,7 +29,7 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         @Override
         public void performStuff() {
             if (this.endPos != null) {
-                Entity dragged = performer.getVehicle() != null? performer.getVehicle():performer;
+                Entity dragged = performer.getVehicle() != null ? performer.getVehicle() : performer;
                 dragged.resetFallDistance();
                 if (endPos.distanceTo(performer.position()) - 1.5 > distance) {
                     leashStoleCode(dragged, endPos, distance);

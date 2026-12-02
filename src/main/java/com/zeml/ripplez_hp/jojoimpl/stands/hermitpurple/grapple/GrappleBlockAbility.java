@@ -98,7 +98,7 @@ public class GrappleBlockAbility extends HermitAction {
                             syncPhaseChanges();
                         }
                     }
-                    Entity dragged = performer.getVehicle() != null? performer.getVehicle():performer;
+                    Entity dragged = performer.getVehicle() != null ? performer.getVehicle() : performer;
                     dragged.resetFallDistance();
                     Vec3 vecTo = endPos.subtract(performer.position().add(0, 1.5, 0));
                     if (vecTo.length() > 1) {

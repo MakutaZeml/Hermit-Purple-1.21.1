@@ -36,7 +36,7 @@ public class HermitGrappleEntityEffect extends StandEffectInstance {
         if (getStandUser() instanceof LivingEntity user) {
             if (getTarget() instanceof LivingEntity target) {
                 Entity dragged = target;
-                if(target.getVehicle() != null){
+                if (target.getVehicle() != null) {
                     dragged = target.getVehicle();
                 }
 
@@ -59,7 +59,7 @@ public class HermitGrappleEntityEffect extends StandEffectInstance {
 
             } else if (getTarget() instanceof Entity target) {
                 Entity dragged = target;
-                if(target.getVehicle() != null){
+                if (target.getVehicle() != null) {
                     dragged = target.getVehicle();
                 }
 
