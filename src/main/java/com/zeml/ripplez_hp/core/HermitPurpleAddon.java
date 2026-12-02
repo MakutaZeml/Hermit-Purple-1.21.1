@@ -1,5 +1,10 @@
 package com.zeml.ripplez_hp.core;
 
+import com.github.standobyte.jojo.config.RotpConfig;
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
+import com.github.standobyte.jojo.config.stand_toggles.RotpStandToggles;
+import com.github.standobyte.jojo.init.power.ModStands;
+import net.neoforged.bus.api.EventPriority;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -35,6 +40,11 @@ public class HermitPurpleAddon {
         AddonItems.ITEMS.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
         HermitDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+    }
+
+    @SubscribeEvent(priority = EventPriority.NORMAL)
+    public void registerConfig(RegisterRotpConfigEvent event) {
+        //AddonStands.addStandConfigs(event);
     }
 
     @SubscribeEvent

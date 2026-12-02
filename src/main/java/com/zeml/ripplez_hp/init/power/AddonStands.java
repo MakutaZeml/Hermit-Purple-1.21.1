@@ -1,5 +1,6 @@
 package com.zeml.ripplez_hp.init.power;
 
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -28,5 +29,10 @@ public class AddonStands {
     static {
         ModStands.PLAYER_CAN_GET_FROM_ARROW.add(HERMIT_PURPLE);
         ModStands.PLAYER_CAN_GET_FROM_ARROW.add(EMPEROR);
+    }
+
+    public static void addStandConfigs(RegisterRotpConfigEvent event) {
+        event.generateStandConfig(HERMIT_PURPLE);
+        event.generateStandConfig(EMPEROR);
     }
 }

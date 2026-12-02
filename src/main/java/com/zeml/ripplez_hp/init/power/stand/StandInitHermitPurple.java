@@ -1,5 +1,6 @@
 package com.zeml.ripplez_hp.init.power.stand;
 
+import com.github.standobyte.jojo.client.ui.utils.Orientation;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -66,13 +67,28 @@ public class StandInitHermitPurple {
                         .addSkill(StandUnlockableSkill.startingAbility("hp_vine_heavy").prerequisiteSkill("hp_vine"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("hp_grapple_block", 75).withAbility("hp_spider_grapple_block").prerequisiteSkill("hp_vine_heavy"))
                         .addSkill(StandUnlockableSkill.startingAbility("hp_doxx").prerequisiteSkill("hp_target"))
-                        .addSkill(StandUnlockableSkill.startingAbility("hp_target").prerequisiteSkill("hp_doxx"))
+                        .addSkill(StandUnlockableSkill.startingAbility("hp_target"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("hp_block", 50).prerequisiteSkill("hp_vine"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("hp_weak", 25))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("block_toss", 50).setIncomplete().prerequisiteSkill("hp_weak"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("block_toss", 50).setIncomplete().prerequisiteSkill("hp_grapple_weak"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("hp_grapple_weak", 20).prerequisiteSkill("hp_weak", "hp_grapple_block"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("hp_net", 30).withAbility("hp_unnet").prerequisiteSkill("hp_grapple_block"))
+                        .generateSkillTreeUI(layout ->{
+                            layout.setPosition("hp_vine",50,32);
+                            layout.setPosition("hp_block",50,90);
+                            layout.setPosition("hp_vine_heavy",77,30);
+                            layout.setPosition("hp_grab",77,90);
+                            layout.setPosition("hp_grapple_block",104,40);
+                            layout.setPosition("hp_net",104,90);
+                            layout.setPosition("hp_grapple_weak",131,50);
+                            layout.setPosition("hp_weak",131,90);
+                            layout.setPosition("block_toss",158,180);
+                            layout.setConnectivityDirection("hp_grapple_weak", "block_toss", Orientation.HORIZONTAL);
+                            layout.setPosition("hp_target",60,130);
+                            layout.setPosition("hp_doxx",104,170);
 
+
+                        })
                 , id
         ).init(stand -> {
             stand.discStoryPartPriority = 1;
