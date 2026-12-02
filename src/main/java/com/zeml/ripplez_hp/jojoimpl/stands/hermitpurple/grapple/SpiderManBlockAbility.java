@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import com.zeml.ripplez_hp.core.HermitPurpleAddon;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -33,8 +34,8 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
                     leashStoleCode(performer, endPos, distance);
                 }
                 if (endPos.distanceTo(performer.position()) > distance) {
-                    allMightyPotentialCode(performer, endPos, boost);
-                    boost = Math.max(0,boost-0.2);
+                    allMightyPotentialCode(performer, endPos, boost, 1);
+                    boost = Math.max(0, boost - 0.2);
                     StandPower power = StandPower.get(performer);
                     if (power != null) {
                         power.consumeStamina(2);
@@ -51,14 +52,14 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         }
 
         //Thanks Grappling Hook mod
-        private static void allMightyPotentialCode(LivingEntity user, Vec3 pos, double boost) {
+        protected static void allMightyPotentialCode(Entity user, Vec3 pos, double boost, double nerf) {
             Vec3 vine = pos.subtract(user.position());
             Vec3 delta = user.getDeltaMovement();
             if (delta.dot(vine) < 0) {
                 Vec3 projection = projection(delta, vine);
                 delta = delta.subtract(projection);
+                user.setDeltaMovement(delta.add(Math.copySign(boost, delta.x), 0, Math.copySign(boost, delta.z)));
                 if (!user.level().isClientSide) {
-                    user.setDeltaMovement(delta.add(Math.copySign(boost,delta.x),0,Math.copySign(boost,delta.z)));
                     JojoModUtil.forceSyncMotion(user);
                 }
             }
@@ -70,7 +71,7 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
             return normal.multiply(d, d, d);
         }
 
-        private static void leashStoleCode(LivingEntity user, Vec3 pos, double distance) {
+        protected static void leashStoleCode(Entity user, Vec3 pos, double distance) {
             double d0 = (pos.x - user.getX()) / distance;
             double d1 = (pos.y - user.getY()) / distance;
             double d2 = (pos.z - user.getZ()) / distance;
@@ -85,7 +86,7 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
             super.onSetPhase(newPhase);
             if (newPhase == ActionPhase.PERFORM) {
                 if (endPos != null) {
-                    this.boost =Math.min(.5, performer.getDeltaMovement().multiply(1,performer.onGround()?0:1,1).length());
+                    this.boost = Math.min(.5, performer.getDeltaMovement().multiply(1, performer.onGround() ? 0 : 1, 1).length());
                     this.distance = endPos.distanceTo(performer.position());
                 }
             }

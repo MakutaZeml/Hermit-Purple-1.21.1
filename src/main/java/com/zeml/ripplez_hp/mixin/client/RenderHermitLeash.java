@@ -1,41 +1,19 @@
 package com.zeml.ripplez_hp.mixin.client;
 
-import com.github.standobyte.jojo.client.ClientGlobals;
-import com.github.standobyte.jojo.client.standskin.StandSkin;
-import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.zeml.ripplez_hp.client.HermitClientUtil;
-import com.zeml.ripplez_hp.core.HermitPurpleAddon;
-import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.GrappleBlockAbility;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.SingleGrappleAction;
-import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -50,57 +28,11 @@ public abstract class RenderHermitLeash<T extends Entity> {
         if (p_entity instanceof LivingEntity livingEntity) {
             LivingComponentAction action = LivingComponentAction.getComponent(livingEntity);
             if (action.getAction() instanceof SingleGrappleAction grapplingBlock && grapplingBlock.getEndPos() != null && action.getAction().getPhase() != ActionPhase.RECOVERY) {
-                if (!ClientGlobals.canSeeStands || livingEntity.isInvisible()) {
-                    return;
-                }
-                float alpha = 1;
-                StandPower standPower = StandPower.get(livingEntity);
-                StandSkin standSkin = StandSkinsLoader.getInstance().getSkin(standPower);
-                if (standPower.getSummonedStand() instanceof SummonedStand.SyncableSummonedStand stand) {
-                    alpha = stand.unsummonAlpha(partialTick);
-                }
-                if (standSkin == null) return;
-
-                poseStack.pushPose();
-                double d0 = (double) (p_entity.getPreciseBodyRotation(partialTick) * 0.017453292F) + 1.5707963267948966;
-                Vec3 vec3 = grapplingBlock.getEndPos();
-                Vec3 vec31 = new Vec3(0, livingEntity.getBbHeight() * 3 / 4, 0);
-                double d1 = Math.cos(d0) * vec31.z + Math.sin(d0) * vec31.x;
-                double d2 = Math.sin(d0) * vec31.z - Math.cos(d0) * vec31.x;
-                double d3 = Mth.lerp(partialTick, p_entity.xo, p_entity.getX()) + d1;
-                double d4 = Mth.lerp(partialTick, p_entity.yo, p_entity.getY()) + vec31.y;
-                double d5 = Mth.lerp(partialTick, p_entity.zo, p_entity.getZ()) + d2;
-                poseStack.translate(d1, vec31.y, d2);
-                float f = (float) (vec3.x - d3);
-                float f1 = (float) (vec3.y - d4);
-                float f2 = (float) (vec3.z - d5);
-                VertexConsumer vertexconsumer = bufferSource.getBuffer(RenderType.leash());
-                Matrix4f matrix4f = poseStack.last().pose();
-                float f4 = Mth.invSqrt(f * f + f2 * f2) * 0.025F / 2.0F;
-                float f5 = f2 * f4;
-                float f6 = f * f4;
-                BlockPos blockpos = BlockPos.containing(vec3);
-                BlockPos blockpos1 = BlockPos.containing(vec31);
-                int i = this.getBlockLightLevel(p_entity, blockpos);
-                int j = HermitClientUtil.getBlockLightL(p_entity.level(), blockpos1);
-                int k = p_entity.level().getBrightness(LightLayer.SKY, blockpos);
-                int l = p_entity.level().getBrightness(LightLayer.SKY, blockpos1);
-
-                int j1;
-                for (j1 = 0; j1 <= 24; ++j1) {
-                    HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.025F, f5, f6, j1, false, standSkin.getColors().secondary(), alpha);
-                }
-
-                for (j1 = 24; j1 >= 0; --j1) {
-                    HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.0F, f5, f6, j1, true, standSkin.getColors().secondary(), alpha);
-                }
-
-                poseStack.popPose();
-
-
+               HermitClientUtil.renderLivingHermitThorns(livingEntity,grapplingBlock.getEndPos(),partialTick,poseStack,bufferSource);
             }
         }
     }
+
 
     //The Only reason I'm using Entity Render and not Living Render
     @Shadow

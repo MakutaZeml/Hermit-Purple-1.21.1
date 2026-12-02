@@ -28,7 +28,7 @@ public class HermitPurpleAddon {
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
         AddonStandAbilities.load();
         AddonStands.STANDS.register(modEventBus);
-
+        AddonStandAbilities.STAND_EFFECT_TYPES.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);

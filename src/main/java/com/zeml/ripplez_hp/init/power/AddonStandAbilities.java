@@ -1,20 +1,24 @@
 package com.zeml.ripplez_hp.init.power;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
-import static com.github.standobyte.jojo.init.power.ModStandAbilities.STAND_EFFECT_TYPES;
 
+import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 
+import com.zeml.ripplez_hp.core.HermitPurpleAddon;
 import com.zeml.ripplez_hp.jojoimpl.stands.emperor.*;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.*;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.WeakBlockEffect;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class AddonStandAbilities {
     public static void load() {
     }
+
+    public static final DeferredRegister<EntityCustomEffectType<?>> STAND_EFFECT_TYPES = DeferredRegister.create(JojoRegistries.STAND_EFFECTS_REG, HermitPurpleAddon.MOD_ID);
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<HermitVineWhip>> VINE = ABILITY_TYPES.register(
             "vine", key -> new AbilityType<>(key, HermitVineWhip::new));
@@ -74,6 +78,9 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<CountNodesEffect>> NODES_CONTROL = STAND_EFFECT_TYPES.register(
             "hp_nodes", key -> new EntityCustomEffectType<>(key, CountNodesEffect::new));
+
+    public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<HermitGrappleEntityEffect>> DRAGGING = STAND_EFFECT_TYPES.register(
+            "hp_drag", key -> new EntityCustomEffectType<>(key, HermitGrappleEntityEffect::new));
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<TargetSelectAbility>> EMP_TARGET = ABILITY_TYPES.register(
             "emp_target", key -> new AbilityType<>(key, TargetSelectAbility::new)

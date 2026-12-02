@@ -3,6 +3,7 @@ package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.client.sound.sounds.EntityLingeringSoundInstance;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ThrownBlockEntity;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffect;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
@@ -17,6 +18,7 @@ import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
+import com.zeml.ripplez_hp.init.power.AddonStandAbilities;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitAction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -30,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 public class GrappleEntityAbility extends HermitAction {
 
@@ -80,7 +84,14 @@ public class GrappleEntityAbility extends HermitAction {
                         }
                         endPos = this.vines.rotatableHitbox().center.add(getPerformer().getLookAngle().scale(factor));
                         OBBCollisionUtil.getEntitiesInOBB(level(), this.vines.rotatableHitbox(), entity -> entity != getPerformer() && entity != getPowerUser()).forEach(entity -> {
-                            grapple = entity;
+                            if (grapple == null) {
+                                grapple = entity;
+                                HermitGrappleEntityEffect effect = AddonStandAbilities.DRAGGING.get().create(level());
+                                StandPower standPower = StandPower.get(performer);
+                                if (standPower != null) {
+                                    standPower.userStandEffects.addEffect(effect.withTarget(grapple));
+                                }
+                            }
                         });
                         BlockHitResult result = level().clip(new ClipContext(vines.rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
                         BlockState blockCollision = OBBCollisionUtil.getCollidingBlock(level(), result.getBlockPos());
@@ -89,20 +100,24 @@ public class GrappleEntityAbility extends HermitAction {
                             if (power != null && power.getCurTypeData() != null && power.getCurTypeData().isSkillUnlocked("block_toss") && grapple == null) {
                                 if (isTheBlockLikeMe(result.getBlockPos().immutable(), level(), blockCollision)) {
                                     ThrownBlockEntity thrownBlockEntity = new ThrownBlockEntity(performer, level(), blockCollision, result.getBlockPos());
+                                    thrownBlockEntity.setPos(endPos.x, endPos.y, endPos.z);
+                                    thrownBlockEntity.setInvulnerable(true);
                                     level().addFreshEntity(thrownBlockEntity);
                                     level().destroyBlock(result.getBlockPos(), false);
                                     grapple = thrownBlockEntity;
+
+                                    HermitGrappleEntityEffect effect = AddonStandAbilities.DRAGGING.get().create(level());
+                                    StandPower standPower = StandPower.get(performer);
+                                    if (standPower != null) {
+                                        standPower.userStandEffects.addEffect(effect.withTarget(grapple));
+                                    }
                                 }
                             }
                             this.vines.forceRetract(level(), performer, this.id);
                         }
                         if (grapple != null) {
                             this.vines.forceRetract(level(), performer, this.id);
-                            if (grapple instanceof Mob psycho) {
-                                psycho.getNavigation().stop();
-                            }
-                            Vec3 vecTo = endPos.subtract(grapple.position().add(0, 1.5, 0));
-                            dragTarget(grapple, vecTo.normalize());
+
                         }
                     }
                     if (curPhaseTick > phasesLength.getFloat(ActionPhase.WINDUP) / 2) {
@@ -115,19 +130,18 @@ public class GrappleEntityAbility extends HermitAction {
                         setPhase(ActionPhase.RECOVERY, 0);
                         syncPhaseChanges();
                     } else {
-                        grapple.resetFallDistance();
-                        this.vines.updatePosition(level(), pos, offset, getPerformer().getXRot(), getPerformer().getYRot());
-                        endPos = this.vines.rotatableHitbox().center.add(getPerformer().getLookAngle().scale(3));
-                        Vec3 vecTo = endPos.subtract(grapple.position().add(0, 1.5, 0));
-                        if (vecTo.length() > 1) {
-                            dragTarget(grapple, vecTo.normalize());
-                        } else {
-                            dragTarget(grapple, Vec3.ZERO);
-                        }
                         StandPower standPower = StandPower.get(performer);
                         if (standPower != null) {
-                            standPower.addExp(.03f);
-                            standPower.consumeStamina(2);
+                            if (standPower.userStandEffects.getEffectOfType(AddonStandAbilities.DRAGGING.get()).isEmpty()) {
+                                setPhase(ActionPhase.RECOVERY, 0);
+                                syncPhaseChanges();
+                            } else {
+                                standPower.userStandEffects.getEffectOfType(AddonStandAbilities.DRAGGING.get()).ifPresent(hermitGrappleEntityEffect -> {
+                                    if (hermitGrappleEntityEffect.getTarget() != null) {
+                                        endPos = hermitGrappleEntityEffect.getTarget().position();
+                                    }
+                                });
+                            }
                         }
                     }
                 }
@@ -143,16 +157,21 @@ public class GrappleEntityAbility extends HermitAction {
                 case WINDUP -> {
                     if (level().isClientSide) {
                         StandPower power = StandPower.get(performer);
-                        if (power != null ) {
+                        if (power != null) {
                             ClientsideSoundsHelper.playNonVanillaClassSound(new EntityLingeringSoundInstance(ClientsideSoundsHelper.withStandSkin(
                                     AddonSoundEvents.HP_VINE_THROW.get(), power),
                                     performer.getSoundSource(), 1, 1, performer, level()));
                         }
+
                     }
                 }
                 case RECOVERY -> {
                     grapple = null;
                     endPos = null;
+                    StandPower power = StandPower.get(performer);
+                    if (power != null) {
+                        power.userStandEffects.getEffectsOfType(AddonStandAbilities.DRAGGING.get()).forEach(EntityCustomEffect::remove);
+                    }
                 }
             }
         }
@@ -162,6 +181,10 @@ public class GrappleEntityAbility extends HermitAction {
             if (getPhase() != ActionPhase.RECOVERY) {
                 setPhase(ActionPhase.RECOVERY, 0);
                 syncPhaseChanges();
+            }
+            StandPower power = StandPower.get(performer);
+            if (power != null) {
+                power.userStandEffects.getEffectsOfType(AddonStandAbilities.DRAGGING.get()).forEach(EntityCustomEffect::remove);
             }
         }
 
@@ -173,27 +196,6 @@ public class GrappleEntityAbility extends HermitAction {
             return endPos;
         }
 
-        protected void dragTarget(Entity entity, Vec3 vec) {
-            entity = entity.getRootVehicle();
-            doDragEntity(entity, vec);
-            if (entity instanceof StandEntity) {
-                LivingEntity standUser = ((StandEntity) entity).getUser();
-                if (standUser != null) {
-                    doDragEntity(entity, vec);
-                }
-            }
-        }
-
-        private void doDragEntity(Entity entity, Vec3 vec) {
-            if (entity != null) {
-                if (!entity.level().isClientSide) {
-                    entity.setDeltaMovement(vec);
-                    if (!(entity instanceof ThrownBlockEntity))
-                        JojoModUtil.forceSyncMotion(entity);
-                }
-            }
-
-        }
 
         private boolean isTheBlockLikeMe(BlockPos pos, Level level, BlockState state) {
             boolean up = level.getBlockState(pos.above()).is(state.getBlock());

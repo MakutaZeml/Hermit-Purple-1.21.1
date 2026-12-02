@@ -159,14 +159,6 @@ public class GrappleBlockAbility extends HermitAction {
             this.endPos = end;
         }
 
-        @Override
-        public void actionPerformEnd() {
-            performer.fallDistance = 0;
-            if (grappleBlock != null) {
-                grappleBlock.remove(Entity.RemovalReason.DISCARDED);
-                grappleBlock = null;
-            }
-        }
 
         @Override
         public void onButtonStopHold() {
@@ -174,6 +166,11 @@ public class GrappleBlockAbility extends HermitAction {
                 setPhase(ActionPhase.RECOVERY, 0);
                 syncPhaseChanges();
             }
+            if (grappleBlock != null) {
+                grappleBlock.remove(Entity.RemovalReason.DISCARDED);
+                grappleBlock = null;
+            }
+
         }
 
         protected void dragTarget(Entity entity, Vec3 vec) {
