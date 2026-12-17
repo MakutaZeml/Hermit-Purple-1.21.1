@@ -18,7 +18,7 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         createActionObj = SpiderMan::new;
     }
 
-    public static class SpiderMan extends GrappleBlockAbility.GrapplingBlock implements SingleGrappleAction {
+    public static class SpiderMan extends GrappleBlockAbility.GrapplingBlock  {
         private double distance;
         private double boost;
 

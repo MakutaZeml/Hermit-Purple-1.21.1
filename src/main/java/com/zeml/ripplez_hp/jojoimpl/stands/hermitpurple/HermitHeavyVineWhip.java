@@ -17,6 +17,7 @@ import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions.FriendlyFireCheck;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -108,31 +109,34 @@ public class HermitHeavyVineWhip extends HermitAction {
                         DamageSource dmgSource = new DamageSource(damageType, performer);
                         float dmgAmount = (float) StandPower.get(performer).getPowerType().getStandStats().power();
                         dmgAmount = StandStatFormulas.getHeavyAttackDamage(dmgAmount);
-                        entities.add(entity);
-                        if (entity.hurt(dmgSource, dmgAmount)) {
-                            if (Math.random() <= .2) {
-                                if (entity instanceof LivingEntity livingEntity) {
-                                    ItemStack mainHand = livingEntity.getItemInHand(InteractionHand.MAIN_HAND);
-                                    ItemStack offHand = livingEntity.getItemInHand(InteractionHand.OFF_HAND);
-                                    ItemStack cloned;
-                                    if (!mainHand.isEmpty()) {
-                                        cloned = mainHand.copyAndClear();
-                                        ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
-                                        itemEntity.copyPosition(livingEntity);
-                                        itemEntity.setPickUpDelay(100);
-                                        level().addFreshEntity(itemEntity);
-                                    } else if (!offHand.isEmpty()) {
-                                        cloned = offHand.copyAndClear();
-                                        ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
-                                        itemEntity.copyPosition(livingEntity);
-                                        itemEntity.setPickUpDelay(100);
-                                        itemEntity.copyPosition(livingEntity);
-                                        level().addFreshEntity(itemEntity);
+                        if (FriendlyFireCheck.isAllowedToHurt(performer, entity)) {
+                            entities.add(entity);
+                            if (entity.hurt(dmgSource, dmgAmount)) {
+                                if (Math.random() <= .2) {
+                                    if (entity instanceof LivingEntity livingEntity) {
+                                        ItemStack mainHand = livingEntity.getItemInHand(InteractionHand.MAIN_HAND);
+                                        ItemStack offHand = livingEntity.getItemInHand(InteractionHand.OFF_HAND);
+                                        ItemStack cloned;
+                                        if (!mainHand.isEmpty()) {
+                                            cloned = mainHand.copyAndClear();
+                                            ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
+                                            itemEntity.copyPosition(livingEntity);
+                                            itemEntity.setPickUpDelay(100);
+                                            level().addFreshEntity(itemEntity);
+                                        } else if (!offHand.isEmpty()) {
+                                            cloned = offHand.copyAndClear();
+                                            ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
+                                            itemEntity.copyPosition(livingEntity);
+                                            itemEntity.setPickUpDelay(100);
+                                            itemEntity.copyPosition(livingEntity);
+                                            level().addFreshEntity(itemEntity);
+                                        }
                                     }
                                 }
-                            }
 
+                            }
                         }
+
 
                         // TODO Add hamon interaction when implemented and Block Interaction
                     });

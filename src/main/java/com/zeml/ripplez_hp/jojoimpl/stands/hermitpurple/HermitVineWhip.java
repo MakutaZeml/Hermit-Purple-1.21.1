@@ -24,6 +24,7 @@ import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions.FriendlyFireCheck;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
 import net.minecraft.Util;
@@ -145,10 +146,13 @@ public class HermitVineWhip extends HermitAction {
                         DamageSource dmgSource = new DamageSource(damageType, performer);
                         float dmgAmount = StandStatFormulas.getLightAttackDamage(StandPower.get(performer).getPowerType().getStandStats().power());
                         if (Explosion.getSeenPercent(this.extendableOBB().rotatableHitbox().center, entity) != 0) {
-                            entity.hurt(dmgSource, dmgAmount);
-                            if (standPower != null) {
-                                standPower.addExp(.05F);
+                            if (FriendlyFireCheck.isAllowedToHurt(performer, entity)) {
+                                entity.hurt(dmgSource, dmgAmount);
+                                if (standPower != null) {
+                                    standPower.addExp(.05F);
+                                }
                             }
+
                         }
                         // TODO Add hamon interaction when implemented
                     });

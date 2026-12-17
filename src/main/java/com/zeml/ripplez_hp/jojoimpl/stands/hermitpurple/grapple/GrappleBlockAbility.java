@@ -6,6 +6,7 @@ import com.github.standobyte.jojo.mechanics.voiceline.VoiceLineServerSide;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -20,20 +21,26 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 
 public class GrappleBlockAbility extends HermitAction {
     public GrappleBlockAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, GrapplingBlock::new);
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 5);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 7);
         setDefaultPhaseLength(ActionPhase.WINDUP, 30);
         setDefaultPhaseLength(ActionPhase.PERFORM, Integer.MAX_VALUE);
         setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
         usageGroup = AbilityUsageGroup.UTILITY;
     }
 
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+       /* if (action.getPowerUser() != null && !action.getPowerUser().onGround()) {
+            return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_air"), false);
+        }*/
+        return super.getEntityAnim(action);
+    }
 
     public static class GrapplingBlock extends EntityActionInstance {
         protected GrappleBlockEntity grappleBlock;
