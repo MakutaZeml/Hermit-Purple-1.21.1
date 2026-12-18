@@ -1,0 +1,11 @@
+{  
+	"stand_type": "ripplez_hp:hermit_purple",
+	"color" : {
+		"primary": "#96709F",
+		"secondary": "#62506b",
+		"text": "#AC78BA",
+		"text_white_bg": "#81007B",
+		"aura": "#8D73B3"
+	},
+	"story_part": "jojo_ripples:p3"
+}
