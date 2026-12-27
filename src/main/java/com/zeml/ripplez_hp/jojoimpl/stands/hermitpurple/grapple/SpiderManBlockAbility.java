@@ -31,10 +31,10 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
             if (this.endPos != null) {
                 Entity dragged = performer.getVehicle() != null ? performer.getVehicle() : performer;
                 dragged.resetFallDistance();
-                if (endPos.distanceTo(performer.position()) - 1.5 > distance) {
+                if (endPos.distanceTo(performer.position()) > distance+1.5 && dragged.onGround()) {
                     leashStoleCode(dragged, endPos, distance);
                 }
-                if (endPos.distanceTo(performer.position()) > distance) {
+                if (endPos.distanceTo(performer.position()) > distance && !dragged.onGround()) {
                     allMightyPotentialCode(dragged, endPos, boost);
                     boost = Math.max(0, boost - 0.2);
                     StandPower power = StandPower.get(performer);
@@ -56,7 +56,8 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         protected static void allMightyPotentialCode(Entity user, Vec3 pos, double boost) {
             Vec3 vine = pos.subtract(user.position());
             Vec3 delta = user.getDeltaMovement();
-            if (delta.dot(vine) < 0) {
+            HermitPurpleAddon.getLogger().debug("movement {}",delta.dot(vine) );
+            if ((delta.dot(vine)) < 0 ) {
                 Vec3 projection = projection(delta, vine);
                 delta = delta.subtract(projection);
                 user.setDeltaMovement(delta.add(Math.copySign(boost, delta.x), 0, Math.copySign(boost, delta.z)));
