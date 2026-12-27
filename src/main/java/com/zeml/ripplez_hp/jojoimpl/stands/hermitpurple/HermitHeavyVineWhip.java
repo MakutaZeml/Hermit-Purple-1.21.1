@@ -1,5 +1,7 @@
 package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple;
 
+import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
+import com.github.standobyte.jojo.client.sound.sounds.EntityLingeringSoundInstance;
 import com.github.standobyte.jojo.init.ModDamageTypes;
 import com.github.standobyte.jojo.mechanics.voiceline.VoiceLineServerSide;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -10,16 +12,13 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandOffsetFromUser;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions.FriendlyFireCheck;
 import com.github.standobyte.jojo.util.functions.MathUtil;
-import com.zeml.ripplez_hp.core.HermitPurpleAddon;
-import com.zeml.ripplez_hp.core.packets.server.StandSoundPacket;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -40,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.Set;
 
-public class HermitHeavyVineWhip extends HermitAction{
+public class HermitHeavyVineWhip extends HermitAction {
 
 
     public HermitHeavyVineWhip(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -58,7 +57,7 @@ public class HermitHeavyVineWhip extends HermitAction{
         super.initActionFromConfig(action, level, powerUser, performer);
         if (!level.isClientSide()) {
             action.phasesLength.put(ActionPhase.WINDUP, StandStatFormulas.getHeavyAttackWindup(
-                   StandPower.get(powerUser).getPowerType().getStandStats().speed() , 0));
+                    StandPower.get(powerUser).getPowerType().getStandStats().speed(), 0));
         }
     }
 
@@ -73,24 +72,24 @@ public class HermitHeavyVineWhip extends HermitAction{
 
         @Override
         public void onActionSet(@Nullable EntityActionInstance prevAction) {
-                OrientedBoundingBox obb = new OrientedBoundingBox(new Vec3(0, 1.35, 0), 1d, 1d, 1d, getPerformer().getYRot(), getPerformer().getXRot());
-                this.vines = new ExtendableOBB(obb, .8F, phasesLength.get(ActionPhase.PERFORM).intValue()+phasesLength.get(ActionPhase.RECOVERY).intValue(),
-                        phasesLength.get(ActionPhase.PERFORM).intValue()+phasesLength.get(ActionPhase.RECOVERY).intValue()-5,
-                        new Vec3(0, 1.35, 0));
+            OrientedBoundingBox obb = new OrientedBoundingBox(new Vec3(0, 1.35, 0), 1d, 1d, 1d, getPerformer().getYRot(), getPerformer().getXRot());
+            this.vines = new ExtendableOBB(obb, .8F, phasesLength.get(ActionPhase.PERFORM).intValue() + phasesLength.get(ActionPhase.RECOVERY).intValue(),
+                    phasesLength.get(ActionPhase.PERFORM).intValue() + phasesLength.get(ActionPhase.RECOVERY).intValue() - 5,
+                    new Vec3(0, 1.35, 0));
         }
 
         @Override
         public void actionPerformStart() {
             LivingEntity user = getPowerUser();
             StandPower standPower = StandPower.get(user);
-            if(standPower != null){
+            if (standPower != null) {
                 standPower.consumeStamina(25);
-                if(!standPower.isSummoned() && standPower.getPowerType() != null){
-                    standPower.getPowerType().summon(user,standPower);
+                if (!standPower.isSummoned() && standPower.getPowerType() != null) {
+                    standPower.getPowerType().summon(user, standPower);
                 }
             }
-            if(!level().isClientSide){
-                VoiceLineServerSide.play(performer, AddonSoundEvents.ATTACK,0,false);
+            if (!level().isClientSide) {
+                VoiceLineServerSide.play(performer, AddonSoundEvents.ATTACK, 0, false);
             }
 
 
@@ -98,75 +97,76 @@ public class HermitHeavyVineWhip extends HermitAction{
 
         @Override
         public void actionTick() {
-            if (getPhase() == ActionPhase.PERFORM && extendableOBB() != null){
+            if (getPhase() == ActionPhase.PERFORM && extendableOBB() != null) {
                 Vec3 pos = getPerformer().position();
                 Vec3 offset = new Vec3(0.0, 1.5, 0.2)
                         .yRot(-getPerformer().yBodyRot * MathUtil.DEG_TO_RAD);
                 this.extendableOBB().updatePosition(level(), pos, offset, getPerformer().getXRot(), getPerformer().getYRot());
-                if (!level().isClientSide()){
+                if (!level().isClientSide()) {
                     Vec3 endPos = this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()));
                     OBBCollisionUtil.getEntitiesInOBB(level(), this.extendableOBB().rotatableHitbox(), entity -> entity != getPerformer() && entity != getPowerUser() && !entities.contains(entity) && !(entity instanceof ItemEntity) && entity != performer.getVehicle()).forEach(entity -> {
                         var damageType = DamageUtil.type(level(), ModDamageTypes.STAND_ATTACK);
                         DamageSource dmgSource = new DamageSource(damageType, performer);
                         float dmgAmount = (float) StandPower.get(performer).getPowerType().getStandStats().power();
                         dmgAmount = StandStatFormulas.getHeavyAttackDamage(dmgAmount);
-                        entities.add(entity);
-                        if(entity.hurt(dmgSource, dmgAmount)){
-                            if(Math.random() <=.2){
-                                if(entity instanceof LivingEntity livingEntity){
-                                    ItemStack mainHand = livingEntity.getItemInHand(InteractionHand.MAIN_HAND);
-                                    ItemStack offHand = livingEntity.getItemInHand(InteractionHand.OFF_HAND);
-                                    ItemStack cloned;
-                                    if(!mainHand.isEmpty()){
-                                        cloned = mainHand.copyAndClear();
-                                        ItemEntity itemEntity = new ItemEntity(this.level(),livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),cloned);
-                                        itemEntity.copyPosition(livingEntity);
-                                        itemEntity.setPickUpDelay(100);
-                                        level().addFreshEntity(itemEntity);
-                                    }else if(!offHand.isEmpty()){
-                                        cloned = offHand.copyAndClear();
-                                        ItemEntity itemEntity = new ItemEntity(this.level(),livingEntity.getX(),livingEntity.getY(),livingEntity.getZ(),cloned);
-                                        itemEntity.copyPosition(livingEntity);
-                                        itemEntity.setPickUpDelay(100);
-                                        itemEntity.copyPosition(livingEntity);
-                                        level().addFreshEntity(itemEntity);
+                        if (FriendlyFireCheck.isAllowedToHurt(performer, entity)) {
+                            entities.add(entity);
+                            if (entity.hurt(dmgSource, dmgAmount)) {
+                                if (Math.random() <= .2) {
+                                    if (entity instanceof LivingEntity livingEntity) {
+                                        ItemStack mainHand = livingEntity.getItemInHand(InteractionHand.MAIN_HAND);
+                                        ItemStack offHand = livingEntity.getItemInHand(InteractionHand.OFF_HAND);
+                                        ItemStack cloned;
+                                        if (!mainHand.isEmpty()) {
+                                            cloned = mainHand.copyAndClear();
+                                            ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
+                                            itemEntity.copyPosition(livingEntity);
+                                            itemEntity.setPickUpDelay(100);
+                                            level().addFreshEntity(itemEntity);
+                                        } else if (!offHand.isEmpty()) {
+                                            cloned = offHand.copyAndClear();
+                                            ItemEntity itemEntity = new ItemEntity(this.level(), livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), cloned);
+                                            itemEntity.copyPosition(livingEntity);
+                                            itemEntity.setPickUpDelay(100);
+                                            itemEntity.copyPosition(livingEntity);
+                                            level().addFreshEntity(itemEntity);
+                                        }
                                     }
                                 }
-                            }
 
+                            }
                         }
+
 
                         // TODO Add hamon interaction when implemented and Block Interaction
                     });
 
 
-
                     HitResult result = level().clip(new ClipContext(extendableOBB().rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty()));
-                    if (result instanceof BlockHitResult blockHitResult){
+                    if (result instanceof BlockHitResult blockHitResult) {
                         BlockState blockCollision = OBBCollisionUtil.getCollidingBlock(level(), blockHitResult.getBlockPos());
-                        if (blockCollision != null){
-                            HermitPurpleBlock.blockInteraction(level(),blockHitResult.getBlockPos());
+                        if (blockCollision != null) {
+                            HermitPurpleBlock.blockInteraction(level(), blockHitResult.getBlockPos());
                             this.extendableOBB().forceRetract(level(), getPerformer(), this.id);
                         }
                     }
 
                 }
                 this.extendableOBB().tick();
-                if (this.extendableOBB().isRetracted()){
+                if (this.extendableOBB().isRetracted()) {
                     setPhaseStart(ActionPhase.RECOVERY);
                     syncPhaseChanges();
                 }
             }
 
 
-            if(this.getPhase() == ActionPhase.RECOVERY){
-                if(getPhaseTicksLeft()==0){
+            if (this.getPhase() == ActionPhase.RECOVERY) {
+                if (getPhaseTicksLeft() == 0) {
                     vines = null;
                 }
                 entities.clear();
             }
         }
-
 
 
         @Override
@@ -179,9 +179,11 @@ public class HermitHeavyVineWhip extends HermitAction{
         public void onSetPhase(ActionPhase newPhase) {
             Level level = level();
             if (newPhase == ActionPhase.PERFORM) {
-                if(!level.isClientSide){
-                    float pitch = (float) (.5+Math.random());
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new StandSoundPacket(performer.getId(), AddonSoundEvents.HP_VINE_SWING,true,1, pitch));
+                if (level.isClientSide) {
+                    float pitch = (float) (.5 + Math.random());
+                    ClientsideSoundsHelper.playNonVanillaClassSound(new EntityLingeringSoundInstance(ClientsideSoundsHelper.withStandSkin(
+                            AddonSoundEvents.HP_VINE_SWING.get(), StandPower.get(performer)),
+                            performer.getSoundSource(), 1, pitch, performer, level()));
                 }
             }
         }

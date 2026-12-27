@@ -8,8 +8,11 @@
     "BlockBehaviourMixin"
   ],
   "client": [
+    "client._1_VanillaRmbPriorityMixin",
+    "client.AnimMolangQueryMixin",
+    "client.RenderHermitLeash",
+    "client.AnimMolangQueryMixin$AnimMolangVariablesMixin"
   ],
   "server": [
-
   ]
 }

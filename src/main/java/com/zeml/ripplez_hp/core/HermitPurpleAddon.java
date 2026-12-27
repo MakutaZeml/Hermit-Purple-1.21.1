@@ -1,5 +1,10 @@
 package com.zeml.ripplez_hp.core;
 
+import com.github.standobyte.jojo.config.RotpConfig;
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
+import com.github.standobyte.jojo.config.stand_toggles.RotpStandToggles;
+import com.github.standobyte.jojo.init.power.ModStands;
+import net.neoforged.bus.api.EventPriority;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -21,13 +26,14 @@ public class HermitPurpleAddon {
     public static final String MOD_ID = "ripplez_hp";
     @Deprecated
     public static final Logger LOGGER = LogUtils.getLogger();
+
     public HermitPurpleAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
 
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
         AddonStandAbilities.load();
         AddonStands.STANDS.register(modEventBus);
-
+        AddonStandAbilities.STAND_EFFECT_TYPES.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
@@ -36,12 +42,17 @@ public class HermitPurpleAddon {
         HermitDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
     }
 
+    @SubscribeEvent(priority = EventPriority.NORMAL)
+    public void registerConfig(RegisterRotpConfigEvent event) {
+        //AddonStands.addStandConfigs(event);
+    }
+
     @SubscribeEvent
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
     @SubscribeEvent
-    private void registerNetwork(RegisterPayloadHandlersEvent event){
+    private void registerNetwork(RegisterPayloadHandlersEvent event) {
         HermitPackets.register(event);
     }
 

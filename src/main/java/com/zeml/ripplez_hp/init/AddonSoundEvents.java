@@ -16,11 +16,13 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> HP_VINE_SWING = SOUNDS.register("vine_swing", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> HP_VINE_CATCH = SOUNDS.register("hp_grapple", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> HP_TENSION = SOUNDS.register("hp_tension", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> HP_UNDO = SOUNDS.register("hp_undo", SoundEvent::createVariableRangeEvent);
 
 	public static final DeferredHolder<SoundEvent, SoundEvent> DIVINATION = SOUNDS.register("vl_divination", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> ATTACK = SOUNDS.register("vl_vine", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> THE_CAR = SOUNDS.register("vl_the_car", SoundEvent::createVariableRangeEvent);
 
-
+	public static final DeferredHolder<SoundEvent, SoundEvent> EMP_SUMMON = SOUNDS.register("stand_summon", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> EMP_SHOT = SOUNDS.register("emp_shot", SoundEvent::createVariableRangeEvent);
 
 

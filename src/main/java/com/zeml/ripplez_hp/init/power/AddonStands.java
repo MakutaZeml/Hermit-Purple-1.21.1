@@ -1,5 +1,6 @@
 package com.zeml.ripplez_hp.init.power;
 
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -19,14 +20,19 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonStands {
-	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, HermitPurpleAddon.MOD_ID);
-	
-	public static final DeferredHolder<StandType, HermitPurpleType> HERMIT_PURPLE = STANDS.register("hermit_purple",StandInitHermitPurple::create);
+    public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, HermitPurpleAddon.MOD_ID);
 
-	public static final DeferredHolder<StandType, EmperorType> EMPEROR = STANDS.register("emperor", StandInitEmperor::create);
+    public static final DeferredHolder<StandType, HermitPurpleType> HERMIT_PURPLE = STANDS.register("hermit_purple", StandInitHermitPurple::create);
 
-	static{
-		ModStands.PLAYER_CAN_GET_FROM_ARROW.add(HERMIT_PURPLE);
-		ModStands.PLAYER_CAN_GET_FROM_ARROW.add(EMPEROR);
-	}
+    public static final DeferredHolder<StandType, EmperorType> EMPEROR = STANDS.register("emperor", StandInitEmperor::create);
+
+    static {
+        ModStands.PLAYER_CAN_GET_FROM_ARROW.add(HERMIT_PURPLE);
+        ModStands.PLAYER_CAN_GET_FROM_ARROW.add(EMPEROR);
+    }
+
+    public static void addStandConfigs(RegisterRotpConfigEvent event) {
+        event.generateStandConfig(HERMIT_PURPLE);
+        event.generateStandConfig(EMPEROR);
+    }
 }
