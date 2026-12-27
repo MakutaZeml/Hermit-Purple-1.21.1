@@ -56,7 +56,6 @@ public class SpiderManBlockAbility extends GrappleBlockAbility {
         protected static void allMightyPotentialCode(Entity user, Vec3 pos, double boost) {
             Vec3 vine = pos.subtract(user.position());
             Vec3 delta = user.getDeltaMovement();
-            HermitPurpleAddon.getLogger().debug("movement {}",delta.dot(vine) );
             if ((delta.dot(vine)) < 0 ) {
                 Vec3 projection = projection(delta, vine);
                 delta = delta.subtract(projection);

@@ -1368,9 +1368,8 @@
 						"0.25": [18.32, 0, 90.57],
 						"0.35": [-79.75, 0, 83],
 						"0.5": [-17.5, 0, "90-query.head_x_rotation"],
-						"0.95": [-17.5, 0, "90-query.head_x_rotation"],
-						"1.0": ["query.extendablepartlength", 0, "90-(-query.head_y_rotation)"],
-						"1.5": ["query.extendablepartlength", 0, "90-(-query.head_y_rotation)"],
+						"1.0": [-17.5, 0, "90-query.head_y_rotation"],
+						"1.5": [-17.5, 0, "90-query.head_y_rotation"],
 						"1.6": [27.5, 0, 45],
 						"2.0": [27.5, 0, 17.5]
 					}

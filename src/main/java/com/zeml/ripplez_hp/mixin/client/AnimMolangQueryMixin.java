@@ -28,28 +28,23 @@ public abstract class AnimMolangQueryMixin implements ObjectValue {
         private static void onExtract(LivingEntity entity, float partialTick, CallbackInfoReturnable<AnimMolangQuery.AnimMolangVariables> ci) {
             if (LivingComponentAction.getCurEntityAction(entity) instanceof GrappleBlockAbility.GrapplingBlock action && action.getPhase() == ActionPhase.PERFORM) {
                 AnimMolangQuery.AnimMolangVariables state = AnimMolangQuery.AnimMolangVariables.reusedState;
-
                 state.xRot = LivingEntityRenderState.getXRot(entity, partialTick);
-                Vec3 vec = action.endPos;
-                if (vec != null) {
-                    double pitch = Math.atan(-(vec.y - entity.getY()) / vec.subtract(entity.position()).horizontalDistance());
-                    state.yRot = (float) Math.toDegrees(pitch);
+                if(action.getGrappleBlock() != null){
+                    Vec3 vec = action.getEndPos();
+                    if(vec != null){
+                        double dx = vec.subtract(entity.position()).horizontalDistance();
+                        double dy = vec.y - entity.getY()-entity.getBbHeight()*3/4;
 
-                    /** This is the other rot **/
-                    double degYaw = (float) Math.toDegrees(Math.atan2(vec.z - entity.getZ(), vec.x - entity.getX())) + 90;
-                    double rot = entity.getYRot()%360;
-                    float deltaRot = (float) ((degYaw - rot));
-                    if (Math.abs(deltaRot) > 180) {
-                        deltaRot = deltaRot%180;
+                        double pitch = -Math.atan(dy/dx);
+
+                        HermitPurpleAddon.getLogger().debug("WHY?!?! {} {} {}", vec,entity.position(), dx);
+
+                        state.yRot = (float) Math.toDegrees(pitch);
+
+                        ci.setReturnValue(state);
                     }
 
-                    state.extendablePartLength = deltaRot;
-
-
-
-                    ci.setReturnValue(state);
                 }
-
             }
 
         }

@@ -13,6 +13,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
+import com.zeml.ripplez_hp.core.packets.server.SomeHowSyncEndPosPacket;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
 import com.zeml.ripplez_hp.init.HermitTags;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitAction;
@@ -21,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 
@@ -156,6 +158,10 @@ public class GrappleBlockAbility extends HermitAction {
                     if (thisIsntTheCar && !performer.onGround() && !level().isClientSide()) {
                         VoiceLineServerSide.play(performer, AddonSoundEvents.THE_CAR, 0, false);
                     }
+                }
+                case PERFORM -> {
+                    if (!level().isClientSide)
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new SomeHowSyncEndPosPacket(performer.getId(), this.id, endPos));
                 }
             }
 
