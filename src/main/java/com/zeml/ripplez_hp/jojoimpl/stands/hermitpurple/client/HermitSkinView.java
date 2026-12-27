@@ -66,8 +66,6 @@ public class HermitSkinView extends StandSkinsScreen.SkinView {
                 if (anim != null) {
                     this.pose = anim.calcAnimPose(0, 1, null, null).deepCopy();
                 }
-
-
             }
         }
     }

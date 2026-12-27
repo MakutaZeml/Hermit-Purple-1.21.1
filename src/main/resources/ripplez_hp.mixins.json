@@ -6,11 +6,12 @@
   "minVersion": "0.8.5",
   "mixins": [
     "BlockBehaviourMixin"
-
   ],
   "client": [
+    "client._1_VanillaRmbPriorityMixin",
+    "client.AnimMolangQueryMixin",
     "client.RenderHermitLeash",
-    "client._1_VanillaRmbPriorityMixin"
+    "client.AnimMolangQueryMixin$AnimMolangVariablesMixin"
   ],
   "server": [
   ]
