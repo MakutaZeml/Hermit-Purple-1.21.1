@@ -1,4 +1,4 @@
-package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple;
+package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.divination;
 
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -8,11 +8,12 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.AvailableAbilities;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.zeml.ripplez_hp.init.HermitTags;
+import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitAction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
-public class CameraDoxAbility extends HermitAction {
+public class CameraDoxAbility extends MapDivinationAbility {
 
     public CameraDoxAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);

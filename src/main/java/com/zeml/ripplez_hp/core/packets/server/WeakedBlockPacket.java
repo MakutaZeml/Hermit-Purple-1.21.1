@@ -3,7 +3,6 @@ package com.zeml.ripplez_hp.core.packets.server;
 import com.github.standobyte.jojo.client.ClientProxy;
 import com.zeml.ripplez_hp.core.HermitPackets;
 import com.zeml.ripplez_hp.init.AddonDataAttachmentTypes;
-import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitTargetData;
 import com.zeml.ripplez_hp.mc.attachments.WeakenedBlockData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,9 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public record WeakedBlockPacket(int sender, BlockPos pos, boolean added) implements CustomPacketPayload {
     @Override

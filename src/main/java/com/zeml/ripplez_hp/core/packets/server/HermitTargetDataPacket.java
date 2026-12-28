@@ -2,9 +2,8 @@ package com.zeml.ripplez_hp.core.packets.server;
 
 import com.github.standobyte.jojo.client.ClientProxy;
 import com.zeml.ripplez_hp.core.HermitPackets;
-import com.zeml.ripplez_hp.core.HermitPurpleAddon;
 import com.zeml.ripplez_hp.init.AddonDataAttachmentTypes;
-import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitTargetData;
+import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.divination.HermitTargetData;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;

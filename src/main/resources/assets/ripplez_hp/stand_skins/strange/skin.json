@@ -1,0 +1,10 @@
+{  
+	"stand_type": "ripplez_hp:hermit_purple",
+	"color" : {
+		"primary": "#feaa0c",
+		"secondary": "#fbd104",
+		"text": "#ffce00",
+		"text_white_bg": "#ff5200",
+		"aura": "#fbd104"
+	}
+}

@@ -1,0 +1,15 @@
+{
+  "vine_swing": {
+    "replace": true,
+    "sounds": ["ripplez_hp:hermit_purple/vishanti/swing" ]
+  },
+  "summon_hermit": {
+    "replace": true,
+    "sounds": [
+      "ripplez_hp:hermit_purple/vishanti/summon",
+      "ripplez_hp:hermit_purple/vishanti/summon2",
+      "ripplez_hp:hermit_purple/vishanti/summon3",
+      "ripplez_hp:hermit_purple/vishanti/summon4"
+    ]
+  }
+}

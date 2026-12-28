@@ -1,0 +1,20 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [
+      "ripplez_hp:hermit_purple/vishanti/summon",
+      "ripplez_hp:hermit_purple/vishanti/summon2",
+      "ripplez_hp:hermit_purple/vishanti/summon3",
+      "ripplez_hp:hermit_purple/vishanti/summon4"
+    ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [ "ripplez_hp:hermit_purple/vishanti/unsummon" ]
+  },
+  "vine_swing": {
+    "replace": true,
+    "subtitle": "ripplez_hp.subtitle.swing_vine",
+    "sounds": [ "ripplez_hp:hermit_purple/vishanti/swing" ]
+  }
+}

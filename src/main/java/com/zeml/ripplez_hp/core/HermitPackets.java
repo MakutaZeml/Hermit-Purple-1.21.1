@@ -24,7 +24,7 @@ public class HermitPackets {
         registerPacket(registrar, PayloadRegistrar::playToClient, new AnotherGuidedPacket.Handler(HermitPurpleAddon.resLoc("another_guided")));
         registerPacket(registrar, PayloadRegistrar::playToClient, new WeakedBlockPacket.Handler(HermitPurpleAddon.resLoc("weak_block")));
         registerPacket(registrar, PayloadRegistrar::playToClient, new SetNodes.Handler(HermitPurpleAddon.resLoc("add_nodes")));
-        registerPacket(registrar,PayloadRegistrar::playToClient, new SomeHowSyncEndPosPacket.Handler(HermitPurpleAddon.resLoc("sync_endpos")));
+        registerPacket(registrar, PayloadRegistrar::playToClient, new SomeHowSyncEndPosPacket.Handler(HermitPurpleAddon.resLoc("sync_endpos")));
 
     }
 

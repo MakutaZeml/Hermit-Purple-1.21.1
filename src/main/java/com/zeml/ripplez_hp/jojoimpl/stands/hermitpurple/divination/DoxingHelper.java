@@ -1,4 +1,4 @@
-package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple;
+package com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.divination;
 
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandUtil;

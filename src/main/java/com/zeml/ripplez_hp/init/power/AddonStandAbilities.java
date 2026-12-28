@@ -10,6 +10,7 @@ import com.zeml.ripplez_hp.core.HermitPurpleAddon;
 import com.zeml.ripplez_hp.jojoimpl.stands.emperor.*;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.*;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.WeakBlockEffect;
+import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.divination.*;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -31,12 +32,12 @@ public final class AddonStandAbilities {
             "vine_grab", key -> new AbilityType<>(key, GrappleEntityAbility::new));
 
 
-    public static final DeferredHolder<AbilityType<?>, AbilityType<MapDoxingAbility>> MAP_DIVINATION = ABILITY_TYPES.register(
-            "hp_doxx", key -> new AbilityType<>(key, MapDoxingAbility::new)
+    public static final DeferredHolder<AbilityType<?>, AbilityType<MapDivinationAbility>> MAP_DIVINATION = ABILITY_TYPES.register(
+            "hp_doxx", key -> new AbilityType<>(key, MapDivinationAbility::new)
     );
 
-    public static final DeferredHolder<AbilityType<?>, AbilityType<HermitCompassAbility>> COMPASS_DIVINATION = ABILITY_TYPES.register(
-            "hp_compass", key -> new AbilityType<>(key, HermitCompassAbility::new)
+    public static final DeferredHolder<AbilityType<?>, AbilityType<CompassDivinationAbility>> COMPASS_DIVINATION = ABILITY_TYPES.register(
+            "hp_compass", key -> new AbilityType<>(key, CompassDivinationAbility::new)
     );
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<CameraDoxAbility>> CAMERA_DIVINATION = ABILITY_TYPES.register(
