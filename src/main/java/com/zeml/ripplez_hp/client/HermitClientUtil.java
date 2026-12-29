@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -35,27 +36,19 @@ public class HermitClientUtil {
                 .setNormal(pose, normalX, normalY, normalZ);
     }
 
-
-    public static void renderLivingHermitThorns(LivingEntity livingEntity, Vec3 vecPos, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource) {
-        if (!ClientGlobals.canSeeStands || livingEntity.isInvisible()) {
+    public static void renderLivingHermitThorns(Entity entity, Vec3 vecPos, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, float alpha, int color) {
+        if (!ClientGlobals.canSeeStands || entity.isInvisible()) {
             return;
         }
-        float alpha = 1;
-        StandPower standPower = StandPower.get(livingEntity);
-        StandSkin standSkin = StandSkinsLoader.getInstance().getSkin(standPower);
-        if (standPower.getSummonedStand() instanceof SummonedStand.SyncableSummonedStand stand) {
-            alpha = stand.unsummonAlpha(partialTick);
-        }
-        if (standSkin == null) return;
 
         poseStack.pushPose();
-        double d0 = (double) (livingEntity.getPreciseBodyRotation(partialTick) * 0.017453292F) + 1.5707963267948966;
-        Vec3 vec31 = new Vec3(0, livingEntity.getBbHeight() * 3 / 4, 0);
+        double d0 = (double) (entity.getPreciseBodyRotation(partialTick) * 0.017453292F) + 1.5707963267948966;
+        Vec3 vec31 = new Vec3(0, entity.getBbHeight() * 3 / 4, 0);
         double d1 = Math.cos(d0) * vec31.z + Math.sin(d0) * vec31.x;
         double d2 = Math.sin(d0) * vec31.z - Math.cos(d0) * vec31.x;
-        double d3 = Mth.lerp(partialTick, livingEntity.xo, livingEntity.getX()) + d1;
-        double d4 = Mth.lerp(partialTick, livingEntity.yo, livingEntity.getY()) + vec31.y;
-        double d5 = Mth.lerp(partialTick, livingEntity.zo, livingEntity.getZ()) + d2;
+        double d3 = Mth.lerp(partialTick, entity.xo, entity.getX()) + d1;
+        double d4 = Mth.lerp(partialTick, entity.yo, entity.getY()) + vec31.y;
+        double d5 = Mth.lerp(partialTick, entity.zo, entity.getZ()) + d2;
         poseStack.translate(d1, vec31.y, d2);
         float f = (float) (vecPos.x - d3);
         float f1 = (float) (vecPos.y - d4);
@@ -67,18 +60,18 @@ public class HermitClientUtil {
         float f6 = f * f4;
         BlockPos blockpos = BlockPos.containing(vecPos);
         BlockPos blockpos1 = BlockPos.containing(vec31);
-        int i = getBlockLightL(livingEntity.level(), blockpos);
-        int j = getBlockLightL(livingEntity.level(), blockpos1);
-        int k = livingEntity.level().getBrightness(LightLayer.SKY, blockpos);
-        int l = livingEntity.level().getBrightness(LightLayer.SKY, blockpos1);
+        int i = getBlockLightL(entity.level(), blockpos);
+        int j = getBlockLightL(entity.level(), blockpos1);
+        int k = entity.level().getBrightness(LightLayer.SKY, blockpos);
+        int l = entity.level().getBrightness(LightLayer.SKY, blockpos1);
 
         int j1;
         for (j1 = 0; j1 <= 24; ++j1) {
-            HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.025F, f5, f6, j1, false, standSkin.getColors().secondary(), alpha);
+            HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.025F, f5, f6, j1, false, color, alpha);
         }
 
         for (j1 = 24; j1 >= 0; --j1) {
-            HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.0F, f5, f6, j1, true, standSkin.getColors().secondary(), alpha);
+            HermitClientUtil.addVertexPair(vertexconsumer, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.0F, f5, f6, j1, true, color, alpha);
         }
         poseStack.popPose();
     }

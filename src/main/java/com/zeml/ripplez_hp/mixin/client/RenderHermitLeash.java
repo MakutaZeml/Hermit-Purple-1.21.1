@@ -1,7 +1,11 @@
 package com.zeml.ripplez_hp.mixin.client;
 
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.zeml.ripplez_hp.client.HermitClientUtil;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.SingleGrappleAction;
@@ -9,9 +13,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,7 +34,19 @@ public abstract class RenderHermitLeash<T extends Entity> {
         if (p_entity instanceof LivingEntity livingEntity) {
             LivingComponentAction action = LivingComponentAction.getComponent(livingEntity);
             if (action.getAction() instanceof SingleGrappleAction grapplingBlock && grapplingBlock.getEndPos() != null && action.getAction().getPhase() != ActionPhase.RECOVERY) {
-               HermitClientUtil.renderLivingHermitThorns(livingEntity,grapplingBlock.getEndPos(),partialTick,poseStack,bufferSource);
+                int color = 0xc573fb;
+                float alpha = 1;
+                StandPower power = StandPower.get(livingEntity);
+                if (power != null) {
+                    StandSkin skin = StandSkinsLoader.getInstance().getSkin(power);
+                    if (power.getSummonedStand() instanceof SummonedStand.SyncableSummonedStand stand) {
+                        alpha = stand.unsummonAlpha(partialTick);
+                    }
+                    if (skin != null) {
+                        color = skin.getColors().secondary();
+                    }
+                }
+                HermitClientUtil.renderLivingHermitThorns(livingEntity, grapplingBlock.getEndPos(), partialTick, poseStack, bufferSource, alpha, color);
             }
         }
     }

@@ -11,6 +11,7 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.zeml.ripplez_hp.core.HermitPurpleAddon;
 import com.zeml.ripplez_hp.init.AddonSoundEvents;
@@ -19,6 +20,7 @@ import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.HermitAction;
 import com.zeml.ripplez_hp.jojoimpl.stands.hermitpurple.grapple.entity.NetNodeEntity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
@@ -87,11 +89,10 @@ public class HermitNetAbility extends HermitAction {
                 effect.addNode(1);
                 effect.withTarget(nodeEntity);
                 effect.updateTarget(level);
-                if (level.isClientSide) {
+                if (!level.isClientSide) {
                     float pitch = (float) (.5 + Math.random());
-                    ClientsideSoundsHelper.playNonVanillaClassSound(new EntityLingeringSoundInstance(ClientsideSoundsHelper.withStandSkin(
-                            AddonSoundEvents.HP_TENSION.get(), StandPower.get(user)),
-                            user.getSoundSource(), 1, pitch, user, level));
+                    StandUtil.broadcastSound((ServerLevel) level, user.position(), AddonSoundEvents.HP_TENSION, true, StandPower.get(user), user.getSoundSource(), 1, pitch);
+
                 }
             }
         }

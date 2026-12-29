@@ -42,6 +42,16 @@ public class GrappleBlockEntity extends ModdedProjectileEntity {
         super.tick();
         if (this.getOwner() != null) {
             this.setInvisible(this.getOwner().isInvisible());
+            if (!isAttached()) {
+                Vec3 old = new Vec3(getOwner().xOld, getOwner().yOld, getOwner().zOld);
+                Vec3 allNew = getOwner().position();
+                if (!old.equals(allNew)) {
+                    Vec3 offset = allNew.subtract(old);
+                    this.setPos(this.position().add(offset));
+                }
+
+            }
+
             LivingComponentAction action = LivingComponentAction.getComponent(getOwner());
             if (!(action.getAction() instanceof GrappleBlockAbility.GrapplingBlock)) {
                 this.remove(RemovalReason.DISCARDED);
